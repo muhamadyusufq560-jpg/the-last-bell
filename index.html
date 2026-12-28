@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080a0b" />
+  <meta name="description" content="THE LAST BELL — a first-person psychological horror game." />
+  <title>THE LAST BELL</title>
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="menu" class="screen menu-screen">
+    <div class="menu-grain"></div>
+    <div class="menu-content">
+      <div class="menu-brand">
+        <span class="brand-mark">✥</span>
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">A PSYCHOLOGICAL HORROR EXPERIENCE</p>
+          <div class="brand-name">THE LAST <span>BELL</span></div>
+        </div>
+      </div>
+      <div class="menu-list" role="navigation" aria-label="Main menu">
+        <p class="menu-section" data-i18n="titleMenu">TITLE MENU</p>
+        <button id="startBtn" class="menu-item selected" data-i18n="newGame"><span>›</span> NEW GAME</button>
+        <button id="loadBtn" class="menu-item" data-i18n="loadGame"><span>›</span> LOAD GAME</button>
+        <button id="optionsBtn" class="menu-item" data-i18n="options"><span>›</span> OPTIONS</button>
+        <button id="creditsBtn" class="menu-item" data-i18n="credits"><span>›</span> CREDITS</button>
+        <button id="quitBtn" class="menu-item" data-i18n="quit"><span>›</span> QUIT</button>
+      </div>
+      <div class="menu-footer">
+        <p id="menuDescription" data-i18n="menuDescription">Start a new game.</p>
+        <div class="menu-controls"><span><b>✕</b> <span data-i18n="select">SELECT</span></span><span><b>◯</b> <span data-i18n="back">BACK</span></span></div>
+      </div>
+      <button id="languageBtn" class="language-switch">ID / EN</button>
+      <p class="menu-version">THE LAST BELL · BUILD 0.2.0</p>
+    </div>
+  </div>
+
+  <div id="menuModal" class="screen hidden modal-screen">
+    <div class="panel modal-panel">
+      <p class="eyebrow">THE LAST BELL</p>
+      <h2 id="modalTitle">OPTIONS</h2>
+      <div id="modalBody"></div>
+      <button id="modalClose" class="primary" data-i18n="backButton">BACK</button>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="objective">
+        <span class="hud-label" data-i18n="objectiveLabel">OBJECTIVE</span>
+        <span id="objectiveText">Find the office key.</span>
+      </div>
+      <div class="battery">
+        <span class="hud-label" data-i18n="batteryLabel">FLASHLIGHT</span>
+        <div class="battery-track"><div id="batteryFill"></div></div>
+        <span id="batteryText">100%</span>
+      </div>
+    </div>
+    <div id="crosshair"></div>
+    <div id="prompt"></div>
+    <div id="message"></div>
+    <div id="interactHint" data-i18n="controlsHint">WASD move · E interact · F flashlight · Shift run · Esc pause</div>
+    <div id="mobileControls">
+      <div id="joystick"><div id="stick"></div></div>
+      <div class="mobile-right">
+        <button id="lookPad" aria-label="Look around"></button>
+        <button id="mobileFlash" class="touch-button">☼</button>
+        <button id="mobileInteract" class="touch-button">E</button>
+        <button id="mobileRun" class="touch-button">RUN</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <div class="panel">
+      <p class="eyebrow">THE LAST BELL</p>
+      <h2 data-i18n="paused">PAUSED</h2>
+      <button id="resumeBtn" class="primary" data-i18n="resume">RESUME</button>
+      <button id="restartBtn" class="secondary" data-i18n="restart">RESTART</button>
+      <button id="pauseLanguageBtn" class="secondary">ID / EN</button>
+    </div>
+  </div>
+
+  <div id="ending" class="screen hidden">
+    <div class="panel ending-panel">
+      <p class="eyebrow" data-i18n="endingEyebrow">THE LAST BELL</p>
+      <h2 id="endingTitle">THE DOOR IS OPEN</h2>
+      <p id="endingCopy"></p>
+      <button id="playAgainBtn" class="primary" data-i18n="playAgain">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <div id="vignette"></div>
+  <div id="flashOverlay"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
